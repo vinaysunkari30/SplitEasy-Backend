@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
-import Person from "../models/Person.js";
-import Expense from "../models/Expense.js";
+import Person from "../models/person.js";
+import Expense from "../models/expense.js";
 
 // Get all people
 export const getPeople = async (req, res) => {
