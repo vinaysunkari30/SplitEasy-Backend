@@ -1,4 +1,5 @@
 import express from "express";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 import {
   getExpenses,
@@ -9,9 +10,11 @@ import {
 
 const router = express.Router();
 
-router.get("/", getExpenses);
-router.post("/", addExpense);
-router.put("/:id", updateExpense);
-router.delete("/:id", deleteExpense);
+router.use(authMiddleware);
+
+router.get("/:id/expenses", getExpenses);
+router.post("/:id/expenses", addExpense);
+router.put("/:id/expenses/:expenseId", updateExpense);
+router.delete("/:id/expenses/:expenseId", deleteExpense);
 
 export default router;
