@@ -26,11 +26,11 @@ const startServer = async () => {
 
 startServer();
 
-app.get("/", (req, res) => {
+app.get("/health", (req, res) => {
   res.send("SplitEasy Server is running!");
 });
 
-// routes
+
 app.use("/api/auth", authRoutes);
 app.use("/api/groups", expenseRoutes);
 app.use("/api/groups", groupRoutes);

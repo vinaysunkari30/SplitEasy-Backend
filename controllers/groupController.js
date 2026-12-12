@@ -1,8 +1,8 @@
 import Group from "../models/group.js";
 import Expense from "../models/expense.js";
-import { findGroup } from "../utils/utils.js";
+import { findGroup, calculateSettlements } from "../utils/utils.js";
 
-// GET ALL GROUPS
+// Get all groups
 export const getGroups = async (req, res) => {
   try {
     const groups = await Group.find({
@@ -17,7 +17,7 @@ export const getGroups = async (req, res) => {
   }
 };
 
-// CREATE GROUP
+// Create Group
 export const createGroup = async (req, res) => {
   try {
     const { name, members, category, imageUrl } = req.body;
@@ -47,6 +47,7 @@ export const createGroup = async (req, res) => {
   }
 };
 
+// Update Group
 export const updateGroup = async (req, res) => {
   try {
     const { name, category, imageUrl, members } = req.body;
@@ -113,7 +114,7 @@ export const updateGroup = async (req, res) => {
   }
 };
 
-// DELETE GROUP
+// Delete Group
 export const deleteGroup = async (req, res) => {
   try {
     const group = await findGroup(req.params.id, req.user.id);
@@ -133,6 +134,31 @@ export const deleteGroup = async (req, res) => {
     return res.status(200).json({
       message: "Group and its expenses deleted successfully",
     });
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+// Get Settlements
+export const getSettlements = async (req, res) => {
+  try {
+    const group = await findGroup(req.params.id, req.user.id);
+
+    if (!group) {
+      return res.status(404).json({
+        message: "Group not found",
+      });
+    }
+
+    const expenses = await Expense.find({
+      group: group._id,
+    });
+
+    const settlements = calculateSettlements(group.members, expenses);
+
+    return res.status(200).json(settlements);
   } catch (error) {
     return res.status(500).json({
       message: error.message,

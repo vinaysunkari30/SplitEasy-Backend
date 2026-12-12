@@ -5,6 +5,7 @@ import { findGroup } from "../utils/utils.js";
 export const getExpenses = async (req, res) => {
   try {
     const group = await findGroup(req.params.id, req.user.id);
+    
     if (!group) {
       return res.status(404).json({
         message: "Group not found",
